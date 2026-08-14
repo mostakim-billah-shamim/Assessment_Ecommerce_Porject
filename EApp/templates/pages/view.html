@@ -1,0 +1,48 @@
+{% extends 'base/base.html' %}
+
+{% block title %}
+{{title}}
+{% endblock title %}
+
+{% block body %}
+<h1 class="text-center text-success">Available Products</h1>
+
+<div class="row justify-content-center">
+
+
+
+
+
+    <div class="col-4">
+        <div class="card h-100">
+
+            {% if product.image %}
+
+            <img src="{{product.image.url}}" class="card-img-top" alt="{{i.name}}">
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">Name: {{product.name}}</h5>
+                <h5 class="card-title">Category: {{product.category}}</h5>
+                <h5 class="card-title">Price: {{product.price}}</h5>
+                <h5 class="card-title">Stock: {{product.stock}}</h5>
+                <p class="card-text">Description: {{product.description}}</p>
+                <h5 class="card-title">Quantity: </h5>
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" min="1" placeholder="1" required><br>
+                    <button class="btn btn-info" type="submit">Confirm</button>
+                </form>              
+                
+                <a href="{% url 'dashboard' %}" class="btn btn-danger">Cancel</a>
+                
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">Last updated {{products.time|timesince}} ago</small>
+            </div>
+        </div>
+    </div>
+   
+</div>
+
+{% endblock body %}

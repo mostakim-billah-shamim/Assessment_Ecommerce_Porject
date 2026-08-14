@@ -1,0 +1,51 @@
+{% extends 'base/base.html' %}
+
+{% block title %}
+{{title}}
+{% endblock title %}
+
+{% block body %}
+<h1 class="text-center text-success">Available Products</h1>
+
+<div class="row justify-content-center">
+
+    {% for i in products %}
+
+
+
+    <div class="col-4">
+        <div class="card h-100">
+
+            {% if i.product.image %}
+
+            <img src="{{i.product.image.url}}" class="card-img-top" alt="{{i.name}}">
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">Name: {{i.product.name}}</h5>
+                <h5 class="card-title">Category: {{i.product.category}}</h5>
+                <h5 class="card-title">Price: {{i.product.price}}</h5>
+                <h5 class="card-title">Quantity: {{i.quantity}}</h5>
+                <h5 class="card-title">total: {{i.total}}</h5>
+                <p class="card-text">Description: {{i.product.description}}</p>                
+                <h5 class="card-title">Stock: {{i.status}}</h5>
+                
+                
+                {% if request.user.user == 'admin' %}                 
+                                    
+                <a href="{% url 'status' i.id 'Pending' %}" class="btn btn-warning">Pending</a>
+                <a href="{% url 'status' i.id 'Processing' %}" class="btn btn-primary">Processing</a>
+                <a href="{% url 'status' i.id 'Delivered' %}" class="btn btn-success">Delivered</a>
+                {% else %}
+                <a href="{% url 'order_del' i.id %}" class="btn btn-danger">Delete</a>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">Last updated {{i.time|timesince}} ago</small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock body %}

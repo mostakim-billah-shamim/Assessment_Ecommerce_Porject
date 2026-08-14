@@ -1,0 +1,46 @@
+{% extends 'base/base.html' %}
+
+{% block title %}
+{{title}}
+{% endblock title %}
+
+{% block body %}
+<h1 class="text-center text-success">Available Products</h1>
+
+<div class="row justify-content-center">
+
+    {% for i in products %}
+
+
+
+    <div class="col-4">
+        <div class="card h-100">
+
+            {% if i.image %}
+
+            <img src="{{i.image.url}}" class="card-img-top" alt="{{i.name}}">
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">Name: {{i.name}}</h5>
+                <h5 class="card-title">Category: {{i.category}}</h5>
+                <h5 class="card-title">Price: {{i.price}}</h5>
+                <h5 class="card-title">Stock: {{i.stock}}</h5>
+                <p class="card-text">Description: {{i.description}}</p>
+                
+                {% if request.user.user == 'admin' %}
+                <a href="{% url 'product_edit' i.id %}" class="btn btn-primary">Update</a>
+                <a href="{% url 'product_del' i.id %}" class="btn btn-danger">Delete</a>
+                {% else %}
+                <a href="{% url 'view' i.id %}" class="btn btn-info">Order</a>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">Last updated {{i.time|timesince}} ago</small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock body %}

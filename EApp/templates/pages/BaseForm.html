@@ -1,0 +1,49 @@
+{% extends 'base/base.html' %}
+
+{% block title %}
+    {{title}}
+{% endblock title %}
+    
+    {% block body %}
+        <div class="row justify-content-center mt-4">
+            <h1 class="text-center text-success">{{title}}</h1>
+            <div class="col-6 card shadow-lg rounded-4 p-4">
+                <form action="" enctype="multipart/form-data" method="post">
+                    {% csrf_token %}
+                    {{form.as_p}}
+                    <button class="btn btn-success" type="submit">{{btn}}</button>
+                </form>
+            </div>
+        </div>
+
+
+        <br> <br>
+
+        {% if request.path == '/category/' %}
+            <table class="table table-striped table-primary" border="1">
+                <thead>
+                    <tr>
+                        <th>Serial</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    {% for i in cate %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{i.name}}</td>
+                            <td>{{i.description|upper}}</td>
+                            <td><a href="{% url 'cate_del' i.id %}" class="btn btn-danger">Delete</a></td>
+                        </tr>
+                    {% endfor %}
+                        
+                </tbody>
+            </table>
+        {% endif %}
+            
+
+    {% endblock body %}
+        
